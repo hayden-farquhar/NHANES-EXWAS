@@ -1,0 +1,37 @@
+flowchart LR
+    DMA["<b>Urinary DMA</b><br/>(Exposure)"]
+    UA["<b>Serum Uric Acid</b><br/>(Outcome)"]
+    GGT["Serum GGT<br/>(Oxidative stress proxy)"]
+    EGFR["eGFR<br/>(Renal function)"]
+
+    subgraph Adjusted["Adjusted Confounders"]
+        direction TB
+        AGE["Age"] ~~~ SEX["Sex"] ~~~ RACE["Race/Ethnicity"]
+        SES["Poverty–Income Ratio"] ~~~ BMI["BMI"] ~~~ SMOKE["Smoking"]
+    end
+
+    subgraph Measurement["Measurement Factors"]
+        direction TB
+        CR["Urinary Creatinine<br/>(dilution)"]
+        ASB["Arsenobetaine<br/>(seafood arsenic)"]
+    end
+
+    DMA ==>|"Direct effect<br/>NDE = 89.9%"| UA
+    DMA -->|"a = 0.043<br/>p = 0.0003"| GGT
+    GGT -->|"b = 0.315<br/>NIE = 10.1%"| UA
+    DMA -.->|"Tested"| EGFR
+    EGFR -.->|"NIE = 2.8% (n.s.)"| UA
+
+    Adjusted --> DMA
+    Adjusted --> UA
+    CR -.-> DMA
+    ASB -.-> DMA
+
+    style DMA fill:#dce6f1,stroke:#4472c4,stroke-width:3px,color:#000
+    style UA fill:#e2efda,stroke:#548235,stroke-width:3px,color:#000
+    style GGT fill:#fce4d6,stroke:#c55a11,stroke-width:2px,color:#000
+    style EGFR fill:#f2f2f2,stroke:#888888,stroke-width:1px,color:#000
+    style CR fill:#fff2cc,stroke:#bf8f00,stroke-width:1px,color:#000
+    style ASB fill:#fff2cc,stroke:#bf8f00,stroke-width:1px,color:#000
+    style Adjusted fill:#f8f8f8,stroke:#cccccc,stroke-width:1px
+    style Measurement fill:#f8f8f8,stroke:#cccccc,stroke-width:1px

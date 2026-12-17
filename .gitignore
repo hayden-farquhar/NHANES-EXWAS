@@ -11,13 +11,19 @@
 # RStudio IDE
 .Rproj.user/
 
-# Claude Code config
+# Local tooling config (not part of the published artefact)
 .claude/
 CLAUDE.md
+.integrity_overrides
 
-# Focused analysis outputs (regenerable from scripts)
-dma_uric_acid_outputs/
-perchlorate_bun_outputs/
+# Focused analysis outputs. The small CSV result tables are kept: they are the
+# machine-readable backing for the published supplementary tables, so a reader can
+# check a number without re-running the survey models, the BKMR chain and the
+# bootstrap. Caches and binary intermediates stay ignored (regenerable from scripts).
+dma_uric_acid_outputs/*
+!dma_uric_acid_outputs/*.csv
+perchlorate_bun_outputs/*
+!perchlorate_bun_outputs/*.csv
 
 # OS files
 .DS_Store

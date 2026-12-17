@@ -1,0 +1,19 @@
+"Category","Model","Beta","CI_low","CI_high","P_value","N"
+"Primary","Validation (2015-2016)",0.206,0.073,0.339,0.003,1575
+"Primary","Primary model (2017-2018)",0.201,0.148,0.254,0.00015,1593
+"Stratification/Subgroup","Males only",0.227,0.076,0.377,0.0184,780
+"Stratification/Subgroup","Excl. outliers (>P99)",0.22,0.157,0.283,0.000244,1575
+"Stratification/Subgroup","Age < 50",0.204,0.096,0.312,0.00755,697
+"Stratification/Subgroup","Adjust for education",0.203,0.145,0.261,0.0207,1593
+"Stratification/Subgroup","Cotinine instead of smoking",0.202,0.148,0.256,0.00016,1593
+"Stratification/Subgroup","Adults 20+ only",0.202,0.148,0.255,0.000153,1593
+"Stratification/Subgroup","Females only",0.191,0.108,0.273,0.00188,813
+"Stratification/Subgroup","Age >= 50",0.179,0.015,0.342,0.0698,896
+"Confounder adjustment","Adjust for alcohol",0.211,0.128,0.295,0.00254,1039
+"Confounder adjustment","Adjust for physical activity",0.203,0.147,0.258,0.000377,1593
+"Confounder adjustment","Adjust for fish consumption",0.202,0.148,0.255,0.000326,1589
+"Confounder adjustment","Adjust for eGFR",0.196,0.128,0.264,0.000413,1593
+"Confounder adjustment","Adjust for protein intake",0.178,0.117,0.239,0.00125,1475
+"Confounder adjustment","6-level race/ethnicity",0.177,0.097,0.258,0.00366,1593
+"Confounder adjustment","Adjust for urinary creatinine",0.135,0.061,0.209,0.0116,1592
+"Sample restriction","Exclude gout medication",0.202,0.136,0.269,0.000184,1557

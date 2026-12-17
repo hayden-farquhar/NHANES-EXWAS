@@ -38,6 +38,52 @@ These scripts implement the multi-cycle analysis for the DMA--uric acid focused 
 
 Outputs are saved to `dma_uric_acid_outputs/`.
 
+### DMA--Uric Acid Review-Response Analysis (Scripts 16--18)
+
+These scripts were written for the revision that reframed the paper's primary claim
+around out-of-sample replication and engaged seafood confounding directly. Run them
+after scripts 13--15.
+
+| Script | Purpose | Internet required |
+|--------|---------|:-:|
+| `16_dma_dietary_lifestyle_extraction.R` | Harmonise dietary and lifestyle covariates across the 7 cycles: 30-day seafood frequency, 24-hour dietary protein, alcohol, physical activity | **Yes** (first run) |
+| `16b_dma_fix_seafood_pa.R` | Repair the seafood and physical-activity variables for the cycles where the questionnaire names differ | No |
+| `17_dma_review_response_analyses.R` | Graded dietary adjustment and the seafood + protein + alcohol + arsenobetaine "acid test"; survey-bootstrap mediation CIs (1,000 replicates); out-of-sample replication pooling the six non-discovery cycles; leave-one-cycle-out temporal trend; six-level race domain estimation; E-values | No |
+| `18_dma_review_figures.py` | Regenerate Figure 1 (multi-cycle forest with the non-discovery pooled diamond) and Figure 5 (sensitivity forest with the graded dietary models) | No |
+
+`18_dma_review_figures.py` carries the point estimates and intervals inline rather than
+reading them back from the model objects, so the figures can be rebuilt without
+re-running the survey models. Those values are the ones written to
+`dma_uric_acid_outputs/` by script 17, and can be checked against it.
+
+### Figure numbering
+
+Figure filenames follow the order in which the figures were first drafted, which is not
+the order they appear in the DMA--uric acid manuscript. The mapping is:
+
+| Manuscript figure | File |
+|---|---|
+| Figure 1 (multi-cycle forest) | `figures/fig1_forest_multicycle.png` |
+| Figure 2 (metal-mixture weights) | `figures/fig4_mixture_weights.png` |
+| Figure 3 (mediation) | `figures/fig3_mediation.png` |
+| Figure 4 (dose--response by quartile) | `figures/fig2_dose_response_pooled.png` |
+| Figure 5 (sensitivity forest) | `figures/fig3_sensitivity_forest.png` |
+| Supplementary Figure S1 (STROBE flow) | `figures/fig_s1_strobe_flow.png` |
+| Supplementary Figure S2 (mediation DAG) | `figures/fig_s2_dag.png` |
+
+`figures/fig5_mediation.png` is the superseded earlier draft of the mediation figure and
+is not the one in the manuscript.
+
+### Reproducing the paper's headline numbers
+
+`dma_uric_acid_outputs/review_cycle_estimates.csv` holds the seven cycle-specific
+coefficients and standard errors. An inverse-variance meta-analysis of the six cycles
+outside 2017--2018 gives the paper's out-of-sample replication estimate, 0.112 (95% CI
+0.076 to 0.148, I-squared 0%); a DerSimonian--Laird random-effects meta-analysis of all
+seven gives 0.131 (95% CI 0.086 to 0.176, I-squared 47.7%). The arsenobetaine-adjusted
+acid test, 0.070 (95% CI 0.029 to 0.111, p = 0.001, 42% attenuation), is the last row of
+`dma_uric_acid_outputs/review_dietary_models.csv`.
+
 ### Input Data (CSV)
 
 These three files are outputs of the original interactive screening phase (run in R console, not captured in scripts). They are included as inputs required by `01_consolidate_results.R`:
@@ -162,7 +208,7 @@ All data come from the [National Health and Nutrition Examination Survey (NHANES
 
 Two HIGH-novelty findings from this ExWAS were developed into standalone focused papers with deeper mechanistic investigation:
 
-- **Project 29 — DMA and Uric Acid**: Multi-cycle replication (7 NHANES cycles, 2005--2018), metal-mixture analysis, and GGT mediation. Enhanced analysis scripts 13--15 in this repository.
+- **Project 29 — DMA and Uric Acid**: Multi-cycle replication (7 NHANES cycles, 2005--2018), metal-mixture analysis, and GGT mediation. Analysis scripts 13--18 in this repository.
 - **Project 30 — Perchlorate and BUN**: Perchlorate association with blood urea nitrogen. Repository: [hayden-farquhar/perchlorate-BUN](https://github.com/hayden-farquhar/perchlorate-BUN) (if available)
 
 Both spin-off projects use the same NHANES 2017-2018 and 2015-2016 data sources as this parent ExWAS analysis.

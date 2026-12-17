@@ -1,0 +1,30 @@
+flowchart TD
+    A["NHANES participants aged 18–79 examined<br/>7 cycles (2005–2018)<br/><b>N = 69,979</b>"]
+    B["Urinary arsenic subsample (Subsample A)<br/>with DMA measured<br/><b>n = 12,426</b>"]
+    C["With serum uric acid measured<br/><b>n = 11,710</b>"]
+    D["<b>Primary analytic sample</b><br/>(complete covariates)<br/><b>n = 10,567</b>"]
+    E["2005–06: 1,439 &nbsp;|&nbsp; 2007–08: 1,520 &nbsp;|&nbsp; 2009–10: 1,710 &nbsp;|&nbsp; 2011–12: 1,438<br/>2013–14: 1,610 &nbsp;|&nbsp; 2015–16: 1,491 &nbsp;|&nbsp; 2017–18: 1,359"]
+    F["Mixture analysis subsample<br/>(complete metals panel)<br/><b>n = 5,861</b>"]
+
+    EX1["Excluded: n = 57,553<br/>• Not in urinary subsample<br/>• Age &lt;18 or ≥80<br/>• Missing DMA or survey weight"]
+    EX2["Missing uric acid<br/>n = 716"]
+    EX3["Missing covariates: n = 1,143<br/>• PIR: 1,129<br/>• BMI: 153"]
+
+    A --> B
+    A --> EX1
+    B --> C
+    B --> EX2
+    C --> D
+    C --> EX3
+    D --> E
+    E --> F
+
+    style A fill:#dce6f1,stroke:#4472c4,stroke-width:2px,color:#000
+    style B fill:#dce6f1,stroke:#4472c4,stroke-width:2px,color:#000
+    style C fill:#e2efda,stroke:#548235,stroke-width:2px,color:#000
+    style D fill:#c6efce,stroke:#2e7d32,stroke-width:3px,color:#000
+    style E fill:#f2f2f2,stroke:#888,stroke-width:1px,color:#000
+    style F fill:#fff2cc,stroke:#bf8f00,stroke-width:2px,color:#000
+    style EX1 fill:#fce4d6,stroke:#c55a11,stroke-width:1px,color:#000
+    style EX2 fill:#fce4d6,stroke:#c55a11,stroke-width:1px,color:#000
+    style EX3 fill:#fce4d6,stroke:#c55a11,stroke-width:1px,color:#000
